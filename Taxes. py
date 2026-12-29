@@ -1,0 +1,32 @@
+
+class TaxService:
+
+    TAX_RATE = 19.25 / 100
+
+    @staticmethod
+    def calculate_tax(transfer_fees):
+        """
+        Calcule la taxe sur les frais de transfert.
+        """
+
+        if transfer_fees < 0:
+            raise ValueError("Les frais ne peuvent pas être négatifs.")
+
+        tax = transfer_fees * TaxService.TAX_RATE
+
+        return round(tax, 2)
+
+    @staticmethod
+    def calculate_total_fees(transfer_fees):
+        """
+        Calcule les frais totaux avec la taxe.
+        """
+
+        tax = TaxService.calculate_tax(transfer_fees)
+
+        return round(transfer_fees + tax, 2)
+
+    @staticmethod
+    def get_tax_rate():
+        return TaxService.TAX_RATE * 100
+        
