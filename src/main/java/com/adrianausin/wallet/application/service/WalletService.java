@@ -4,6 +4,7 @@ import java.time.Clock;
 import java.util.Currency;
 import java.util.List;
 
+import com.adrianausin.wallet.domain.SupportedCurrencies;
 import com.adrianausin.wallet.application.TransactionNotFoundException;
 import com.adrianausin.wallet.application.WalletAlreadyExistsException;
 import com.adrianausin.wallet.application.port.in.ManageWalletsUseCase;
@@ -37,6 +38,7 @@ class WalletService implements ManageWalletsUseCase {
     @Override
     @Transactional
     public Wallet open(UserId ownerId, Currency currency) {
+        SupportedCurrencies.check(currency);
         if (wallets.existsByOwnerAndCurrency(ownerId, currency)) {
             throw new WalletAlreadyExistsException(currency);
         }
