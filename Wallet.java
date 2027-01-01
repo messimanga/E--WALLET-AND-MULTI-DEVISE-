@@ -70,21 +70,3 @@ public class Wallet {
         }
     }
 }
-
-// Version provisoire : à remplacer par la classe Transaction du groupe
-class Transaction {
-    private final String type;
-    private final BigDecimal montant;
-    private final LocalDateTime date;
-
-    Transaction(String type, BigDecimal montant, LocalDateTime date) {
-        this.type = type;
-        this.montant = montant;
-        this.date = date;
-    }
-
-    @Override
-    public String toString() {
-        return date + " " + type + " " + montant;
-    }
-}
